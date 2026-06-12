@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global safety net - Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Standard high-quality validation block
+    function isValidId(id) {
+       return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidItinerary(data) {
+      return data.id is string
+        && data.userId is string
+        && data.destination is string
+        && data.destination.size() <= 200;
+    }
+
+    // 2. Itinerary collection rules
+    match /itineraries/{itineraryId} {
+      allow read: if true;
+      allow create, update: if isValidId(itineraryId) && isValidItinerary(request.resource.data);
+      allow delete: if true;
+    }
+  }
+}

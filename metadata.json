@@ -1,0 +1,6 @@
+{
+  "name": "AI 行程規劃系統",
+  "description": "一個具有實際用途的 AI 行程規劃系統，包含完整的使用者註冊、登入及登出機制，支援 AI 多天數行程自動生成、手動自訂編輯，以及 AI 旅遊助理常駐諮詢。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

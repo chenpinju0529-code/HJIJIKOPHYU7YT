@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "itinerary": {
+      "title": "Itinerary",
+      "description": "An itinerary created by the user",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique ID for the itinerary"
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who owns the itinerary"
+        },
+        "destination": {
+          "type": "string",
+          "description": "The target city or region name"
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Departure calendar date"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "Return calendar date"
+        },
+        "days": {
+          "type": "integer",
+          "description": "Number of days calculated"
+        },
+        "budget": {
+          "type": "string",
+          "description": "Selected expense category standard"
+        },
+        "companion": {
+          "type": "string",
+          "description": "Travel companion context"
+        },
+        "styles": {
+          "type": "array",
+          "description": "Tags of themes or travel styles"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Special guidance notes input from the text fields"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of configuration"
+        }
+      },
+      "required": ["id", "userId", "destination"]
+    }
+  },
+  "firestore": {
+    "itineraries/{itineraryId}": {
+      "schema": "itinerary",
+      "description": "Set of generated and custom-built trip schedules"
+    }
+  }
+}
